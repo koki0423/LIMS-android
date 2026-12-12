@@ -12,12 +12,9 @@ import retrofit2.http.Query;
 public interface ReturningApiService {
 
     // 1. 管理番号から「貸出中」のデータを検索
-    // GET /lends?management_number=xxx&only_outstanding=true
-    @GET("lends")
-    Call<List<LendResponse>> searchActiveLend(
-            @Query("management_number") String managementNumber,
-            @Query("only_outstanding") boolean onlyOutstanding
-    );
+    // 2件あれば管理番号だけでは返却対象を特定できない。
+    @GET("lends?returned=false&limit=2")
+    Call<List<LendResponse>> searchActiveLend(@Query("management_number") String managementNumber);
 
     // 2. 返却を実行
     // POST /return

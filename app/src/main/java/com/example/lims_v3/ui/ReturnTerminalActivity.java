@@ -19,6 +19,7 @@ import com.example.lims_v3.network.LendResponse;
 import com.example.lims_v3.network.ReturningApiService;
 import com.example.lims_v3.util.ApiClientFactory;
 import com.example.lims_v3.util.ApiConfig;
+import com.example.lims_v3.util.ReturnInputValidator;
 
 import java.util.List;
 
@@ -66,6 +67,9 @@ public class ReturnTerminalActivity extends AppCompatActivity {
     }
 
     private void executeReturnProcess() {
+        if (!btnExecute.isEnabled()) {
+            return;
+        }
         String managementNumber = etEquipmentCode.getText().toString().trim();
 
         if (managementNumber.isEmpty()) {
@@ -85,21 +89,25 @@ public class ReturnTerminalActivity extends AppCompatActivity {
         btnExecute.setEnabled(false);
         btnExecute.setText("処理中...");
 
-        service.searchActiveLend(managementNumber, true).enqueue(new Callback<List<LendResponse>>() {
+        service.searchActiveLend(managementNumber).enqueue(new Callback<List<LendResponse>>() {
             @Override
             public void onResponse(Call<List<LendResponse>> call, Response<List<LendResponse>> response) {
-                if (!response.isSuccessful() || response.body() == null) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                if (!response.isSuccessful()) {
                     handleError("検索失敗: " + response.code());
                     return;
                 }
 
-                List<LendResponse> items = response.body();
-                if (items.isEmpty()) {
-                    handleError("貸出中のデータ無し");
+                final LendResponse lend;
+                try {
+                    lend = ReturnInputValidator.requireSingleOutstandingLend(response.body());
+                } catch (IllegalArgumentException exception) {
+                    handleError(exception.getMessage());
                     return;
                 }
-
-                performReturn(service, items.get(0));
+                performReturn(service, lend);
             }
 
             @Override
@@ -115,7 +123,7 @@ public class ReturnTerminalActivity extends AppCompatActivity {
             currentUserId = "unknown_terminal";
         }
 
-        CreateReturnRequest request = new CreateReturnRequest(lendData.getQuantity(), currentUserId);
+        CreateReturnRequest request = new CreateReturnRequest(lendData.getRemainingQuantity(), currentUserId);
 
         service.createReturn(lendData.getLendUlid(), request).enqueue(new Callback<Void>() {
             @Override

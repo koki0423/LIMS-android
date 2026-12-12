@@ -131,6 +131,9 @@ public class LendingTerminalActivity extends AppCompatActivity implements NfcAda
     }
 
     private void executeLend() {
+        if (!btnExecute.isEnabled()) {
+            return;
+        }
         String managementNumber = etEquipmentCode.getText().toString().trim();
         String borrowerId = etBorrowerId.getText().toString().trim();
 

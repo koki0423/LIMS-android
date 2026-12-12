@@ -23,6 +23,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     public static final String PREF_NAME = "LendingAppPrefs";
     public static final String KEY_API_URL = "API_URL";
+    public static final String EXTRA_FINISH_AFTER_SAVE = "FINISH_AFTER_SAVE";
 
     private EditText etApiUrl;
     private CheckBox cbTerminalMode;
@@ -102,7 +103,8 @@ public class SettingsActivity extends AppCompatActivity {
 
         Toast.makeText(this, "設定を保存しました", Toast.LENGTH_SHORT).show();
 
-        // 保存したら前の画面に戻るか、そのままにするかは要件次第（ここではそのまま）
-        // finish();
+        if (getIntent().getBooleanExtra(EXTRA_FINISH_AFTER_SAVE, false)) {
+            finish();
+        }
     }
 }

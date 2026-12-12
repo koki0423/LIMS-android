@@ -10,8 +10,8 @@ android {
         applicationId = "com.example.lims_v3"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = providers.gradleProperty("releaseVersionCode").map { it.toInt() }.getOrElse(1)
+        versionName = providers.gradleProperty("releaseVersionName").getOrElse("1.0")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
