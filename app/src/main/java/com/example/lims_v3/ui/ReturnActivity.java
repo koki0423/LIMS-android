@@ -43,7 +43,6 @@ public class ReturnActivity extends AppCompatActivity {
     private boolean isModalShowing = false;
     private boolean scannerInitialized = false;
     private Bundle initialSavedInstanceState;
-    private String currentLendUlid = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -79,21 +78,26 @@ public class ReturnActivity extends AppCompatActivity {
             return;
         }
 
-        service.searchActiveLend(managementNumber, true).enqueue(new Callback<List<LendResponse>>() {
+        service.searchActiveLend(managementNumber).enqueue(new Callback<List<LendResponse>>() {
             @Override
             public void onResponse(Call<List<LendResponse>> call, Response<List<LendResponse>> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    List<LendResponse> items = response.body();
-                    if (!items.isEmpty()) {
-                        showReturnModal(items.get(0), service);
-                    } else {
-                        showToast("貸出中のデータが見つかりません");
-                        cleanupState();
-                    }
-                } else {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                if (!response.isSuccessful()) {
                     showToast("検索失敗: " + response.code());
                     cleanupState();
+                    return;
                 }
+                final LendResponse lend;
+                try {
+                    lend = ReturnInputValidator.requireSingleOutstandingLend(response.body());
+                } catch (IllegalArgumentException exception) {
+                    showToast(exception.getMessage());
+                    cleanupState();
+                    return;
+                }
+                showReturnModal(lend, service);
             }
 
             @Override
@@ -117,9 +121,9 @@ public class ReturnActivity extends AppCompatActivity {
         Button btnClose = dialogView.findViewById(R.id.btnCloseReturn);
         Button btnExecReturn = dialogView.findViewById(R.id.btnExecReturn);
 
-        currentLendUlid = lendData.getLendUlid();
+        int remainingQuantity = lendData.getRemainingQuantity();
         etLendId.setText(lendData.getManagementNumber());
-        etQuantity.setText(String.valueOf(lendData.getQuantity()));
+        etQuantity.setText(String.valueOf(remainingQuantity));
         etBorrowerName.setText(lendData.getBorrowerId());
         etReturnDate.setText(new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date()));
 
@@ -133,9 +137,9 @@ public class ReturnActivity extends AppCompatActivity {
 
         btnExecReturn.setOnClickListener(v -> {
             try {
-                int returnQty = ReturnInputValidator.parseReturnQuantity(etQuantity.getText().toString(), lendData.getQuantity());
+                int returnQty = ReturnInputValidator.parseReturnQuantity(etQuantity.getText().toString(), remainingQuantity);
                 setReturnSubmissionState(btnExecReturn, btnClose, true);
-                executeReturn(service, currentLendUlid, returnQty, dialog, btnExecReturn, btnClose);
+                executeReturn(service, lendData.getLendUlid(), returnQty, dialog, btnExecReturn, btnClose);
             } catch (IllegalArgumentException exception) {
                 showToast(exception.getMessage());
             }
@@ -181,7 +185,6 @@ public class ReturnActivity extends AppCompatActivity {
 
     private void cleanupState() {
         isModalShowing = false;
-        currentLendUlid = null;
         if (barcodeScannerView != null) {
             barcodeScannerView.resume();
         }

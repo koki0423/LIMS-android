@@ -25,6 +25,9 @@ public class LendResponse {
     @SerializedName("quantity")
     private int quantity;
 
+    @SerializedName("returned_quantity")
+    private int returnedQuantity;
+
     public String getManagementNumber() {
         return managementNumber;
     }
@@ -50,5 +53,9 @@ public class LendResponse {
     }
     public int getQuantity(){
         return quantity;
+    }
+
+    public int getRemainingQuantity() {
+        return quantity - returnedQuantity;
     }
 }

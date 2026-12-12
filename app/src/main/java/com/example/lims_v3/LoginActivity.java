@@ -16,7 +16,9 @@ import com.example.lims_v3.network.AuthApiService;
 import com.example.lims_v3.network.LoginRequest;
 import com.example.lims_v3.network.TokenResponse;
 import com.example.lims_v3.ui.MenuActivity;
+import com.example.lims_v3.ui.SettingsActivity;
 import com.example.lims_v3.util.ApiClientFactory;
+import com.example.lims_v3.util.ApiConfig;
 import com.example.lims_v3.util.AuthSessionManager;
 import com.example.lims_v3.util.FeliCaReader;
 
@@ -70,6 +72,14 @@ public class LoginActivity extends AppCompatActivity implements NfcAdapter.Reade
                 Toast.makeText(this, "NFC機能をONにしてください", Toast.LENGTH_SHORT).show();
             }
         });
+
+        if (savedInstanceState == null) {
+            try {
+                ApiConfig.requireBaseUrl(this);
+            } catch (IllegalStateException | IllegalArgumentException exception) {
+                openApiSettings(exception.getMessage());
+            }
+        }
     }
 
     // --- NFC ライフサイクル制御 ---
@@ -140,7 +150,7 @@ public class LoginActivity extends AppCompatActivity implements NfcAdapter.Reade
         try {
             service = ApiClientFactory.createService(this, AuthApiService.class);
         } catch (IllegalStateException | IllegalArgumentException exception) {
-            Toast.makeText(this, exception.getMessage(), Toast.LENGTH_SHORT).show();
+            openApiSettings(exception.getMessage());
             return;
         }
 
@@ -218,6 +228,13 @@ public class LoginActivity extends AppCompatActivity implements NfcAdapter.Reade
     }
 
     // --- 画面遷移 ---
+
+    private void openApiSettings(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(this, SettingsActivity.class);
+        intent.putExtra(SettingsActivity.EXTRA_FINISH_AFTER_SAVE, true);
+        startActivity(intent);
+    }
 
     private void navigateToMenu(String userId) {
         Intent intent = new Intent(this, MenuActivity.class);
