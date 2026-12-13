@@ -67,6 +67,7 @@ public class LendHistoryActivity extends AppCompatActivity {
     private final Map<String, Long> genreIdByManagementNumber = new HashMap<>();
     private LendingApiService lendingService;
     private boolean historyLoaded;
+    private int historyResponseCode;
     private boolean genreOptionsReady;
     private boolean historyGenresResolved;
     private boolean suppressGenreSelectionCallback;
@@ -167,15 +168,20 @@ public class LendHistoryActivity extends AppCompatActivity {
         lendingService.getLendHistory().enqueue(new Callback<List<LendResponse>>() {
             @Override
             public void onResponse(Call<List<LendResponse>> call, Response<List<LendResponse>> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    historyLoaded = true;
-                    allHistoryItems.clear();
-                    allHistoryItems.addAll(response.body());
-                    renderHistory(allHistoryItems);
-                    resolveGenresForHistory(allHistoryItems);
-                } else {
+                if (!response.isSuccessful()) {
                     showErrorState("履歴を取得できませんでした (" + response.code() + ")");
+                    return;
                 }
+
+                historyLoaded = true;
+                historyResponseCode = response.code();
+                allHistoryItems.clear();
+                List<LendResponse> items = response.body();
+                if (items != null) {
+                    allHistoryItems.addAll(items);
+                }
+                renderHistory(allHistoryItems);
+                resolveGenresForHistory(allHistoryItems);
             }
 
             @Override
@@ -192,7 +198,8 @@ public class LendHistoryActivity extends AppCompatActivity {
         boolean isEmpty = items.isEmpty();
         summaryView.setText(buildSummaryText(items.size()));
         historyRecyclerView.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
-        emptyView.setText(hasSourceItems ? "該当する履歴がありません" : "履歴がありません");
+        emptyView.setText(hasSourceItems ? "該当する履歴がありません"
+                : getString(R.string.history_empty_with_status, historyResponseCode));
         emptyView.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
     }
 

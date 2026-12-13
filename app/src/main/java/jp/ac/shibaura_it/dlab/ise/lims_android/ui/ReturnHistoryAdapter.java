@@ -18,12 +18,18 @@ import java.util.List;
 import java.util.Locale;
 
 public class ReturnHistoryAdapter extends RecyclerView.Adapter<ReturnHistoryAdapter.ViewHolder> {
+    public interface OnItemClickListener {
+        void onItemClick(@NonNull ReturnResponse item);
+    }
+
     private final LayoutInflater inflater;
     private final List<ReturnResponse> items = new ArrayList<>();
+    private final OnItemClickListener listener;
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd HH:mm", Locale.getDefault());
 
-    public ReturnHistoryAdapter(@NonNull Context context) {
+    public ReturnHistoryAdapter(@NonNull Context context, @NonNull OnItemClickListener listener) {
         this.inflater = LayoutInflater.from(context);
+        this.listener = listener;
     }
 
     public void submitItems(@NonNull List<ReturnResponse> newItems) {
@@ -42,10 +48,15 @@ public class ReturnHistoryAdapter extends RecyclerView.Adapter<ReturnHistoryAdap
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         ReturnResponse item = items.get(position);
-        holder.tvReturnDate.setText(item.getReturnedAt() != null ? dateFormat.format(item.getReturnedAt()) : "-");
-        holder.tvQuantity.setText(String.valueOf(item.getQuantity()));
-        holder.tvProcessedBy.setText(getDisplayText(item.getProcessedById()));
-        holder.tvReturnUlid.setText(getDisplayText(item.getReturnUlid()));
+        Context context = holder.itemView.getContext();
+        holder.tvAssetName.setText(getDisplayText(item.getAssetName()));
+        holder.tvManagementNumber.setText(context.getString(
+                R.string.return_history_management_number, getDisplayText(item.getManagementNumber())));
+        holder.tvBorrower.setText(context.getString(
+                R.string.return_history_borrower, getDisplayText(item.getBorrowerId())));
+        String returnDate = item.getReturnedAt() == null ? "-" : dateFormat.format(item.getReturnedAt());
+        holder.tvReturnDate.setText(context.getString(R.string.return_history_date, returnDate));
+        holder.tvQuantity.setText(context.getString(R.string.return_history_quantity, item.getQuantity()));
 
         String note = item.getNote();
         if (note != null && !note.trim().isEmpty()) {
@@ -54,6 +65,8 @@ public class ReturnHistoryAdapter extends RecyclerView.Adapter<ReturnHistoryAdap
         } else {
             holder.tvNote.setVisibility(View.GONE);
         }
+
+        holder.itemView.setOnClickListener(v -> listener.onItemClick(item));
     }
 
     @Override
@@ -66,18 +79,20 @@ public class ReturnHistoryAdapter extends RecyclerView.Adapter<ReturnHistoryAdap
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
+        private final TextView tvAssetName;
+        private final TextView tvManagementNumber;
+        private final TextView tvBorrower;
         private final TextView tvReturnDate;
-        private final TextView tvReturnUlid;
         private final TextView tvQuantity;
-        private final TextView tvProcessedBy;
         private final TextView tvNote;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
+            tvAssetName = itemView.findViewById(R.id.tvReturnAssetName);
+            tvManagementNumber = itemView.findViewById(R.id.tvReturnManagementNumber);
+            tvBorrower = itemView.findViewById(R.id.tvReturnBorrower);
             tvReturnDate = itemView.findViewById(R.id.tvReturnDate);
-            tvReturnUlid = itemView.findViewById(R.id.tvReturnUlid);
             tvQuantity = itemView.findViewById(R.id.tvReturnQuantity);
-            tvProcessedBy = itemView.findViewById(R.id.tvProcessedBy);
             tvNote = itemView.findViewById(R.id.tvReturnNote);
         }
     }

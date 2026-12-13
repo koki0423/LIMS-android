@@ -20,4 +20,14 @@ public class ReturningApiServiceTest {
         assertEquals("false", url.queryParameter("returned"));
         assertEquals("2", url.queryParameter("limit"));
     }
+
+    @Test
+    public void returnDetailUsesTheReturnsEndpoint() {
+        ReturningApiService service = ApiClientFactory.createService(
+                "http://localhost/api/v2/", ReturningApiService.class);
+
+        assertEquals("/api/v2/returns/01JABCDE123456789012345678",
+                service.getReturnDetail("01JABCDE123456789012345678").request().url().encodedPath());
+        assertEquals("/api/v2/returns/42", service.getReturnDetail("42").request().url().encodedPath());
+    }
 }
