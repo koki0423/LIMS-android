@@ -41,7 +41,7 @@ public class ReturnHistoryAdapter extends RecyclerView.Adapter<ReturnHistoryAdap
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = inflater.inflate(R.layout.item_return_history, parent, false);
+        View view = inflater.inflate(R.layout.item_history_card, parent, false);
         return new ViewHolder(view);
     }
 
@@ -51,9 +51,9 @@ public class ReturnHistoryAdapter extends RecyclerView.Adapter<ReturnHistoryAdap
         Context context = holder.itemView.getContext();
         holder.tvAssetName.setText(getDisplayText(item.getAssetName()));
         holder.tvManagementNumber.setText(context.getString(
-                R.string.return_history_management_number, getDisplayText(item.getManagementNumber())));
+                R.string.history_card_management_number, getDisplayText(item.getManagementNumber())));
         holder.tvBorrower.setText(context.getString(
-                R.string.return_history_borrower, getDisplayText(item.getBorrowerId())));
+                R.string.history_card_borrower, getDisplayText(item.getBorrowerId())));
         String returnDate = item.getReturnedAt() == null ? "-" : dateFormat.format(item.getReturnedAt());
         holder.tvReturnDate.setText(context.getString(R.string.return_history_date, returnDate));
         holder.tvQuantity.setText(context.getString(R.string.return_history_quantity, item.getQuantity()));
@@ -88,12 +88,12 @@ public class ReturnHistoryAdapter extends RecyclerView.Adapter<ReturnHistoryAdap
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvAssetName = itemView.findViewById(R.id.tvReturnAssetName);
-            tvManagementNumber = itemView.findViewById(R.id.tvReturnManagementNumber);
-            tvBorrower = itemView.findViewById(R.id.tvReturnBorrower);
-            tvReturnDate = itemView.findViewById(R.id.tvReturnDate);
-            tvQuantity = itemView.findViewById(R.id.tvReturnQuantity);
-            tvNote = itemView.findViewById(R.id.tvReturnNote);
+            tvAssetName = itemView.findViewById(R.id.tvHistoryCardAssetName);
+            tvManagementNumber = itemView.findViewById(R.id.tvHistoryCardManagementNumber);
+            tvBorrower = itemView.findViewById(R.id.tvHistoryCardBorrower);
+            tvReturnDate = itemView.findViewById(R.id.tvHistoryCardDate);
+            tvQuantity = itemView.findViewById(R.id.tvHistoryCardQuantity);
+            tvNote = itemView.findViewById(R.id.tvHistoryCardNote);
         }
     }
 }

@@ -10,8 +10,10 @@
     <string name="asset_detail_university_asset_number">大学資産管理番号</string>
     <string name="asset_detail_university_asset_number_missing">登録なし</string>
     <string name="history_empty_with_status">履歴がまだありません（%1$d）</string>
-    <string name="return_history_management_number">管理番号 %1$s</string>
-    <string name="return_history_borrower">借受者 %1$s</string>
+    <string name="history_card_management_number">管理番号 %1$s</string>
+    <string name="history_card_borrower">借受者 %1$s</string>
+    <string name="lend_history_date">貸出日時 %1$s</string>
+    <string name="lend_history_quantity">貸出数 %1$d</string>
     <string name="return_history_date">返却日時 %1$s</string>
     <string name="return_history_quantity">返却数 %1$d</string>
     <string name="return_detail_missing_key">返却IDを取得できませんでした</string>

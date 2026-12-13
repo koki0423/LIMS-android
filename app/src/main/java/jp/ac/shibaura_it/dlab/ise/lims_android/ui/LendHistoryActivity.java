@@ -65,6 +65,7 @@ public class LendHistoryActivity extends AppCompatActivity {
     private final List<LendResponse> allHistoryItems = new ArrayList<>();
     private final List<GenreOption> genreOptions = new ArrayList<>();
     private final Map<String, Long> genreIdByManagementNumber = new HashMap<>();
+    private final Map<String, String> assetNameByManagementNumber = new HashMap<>();
     private LendingApiService lendingService;
     private boolean historyLoaded;
     private int historyResponseCode;
@@ -85,7 +86,7 @@ public class LendHistoryActivity extends AppCompatActivity {
         spinnerGenre = findViewById(R.id.spinnerHistoryGenre);
         emptyView = findViewById(R.id.tvHistoryEmpty);
         summaryView = findViewById(R.id.tvHistorySummary);
-        adapter = new LendHistoryAdapter(this, this::openDetail);
+        adapter = new LendHistoryAdapter(this, this::getAssetName, this::openDetail);
         historyRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         historyRecyclerView.setAdapter(adapter);
 
@@ -176,6 +177,7 @@ public class LendHistoryActivity extends AppCompatActivity {
                 historyLoaded = true;
                 historyResponseCode = response.code();
                 allHistoryItems.clear();
+                assetNameByManagementNumber.clear();
                 List<LendResponse> items = response.body();
                 if (items != null) {
                     allHistoryItems.addAll(items);
@@ -239,16 +241,18 @@ public class LendHistoryActivity extends AppCompatActivity {
 
         pendingGenreLookups = managementNumbers.size();
         for (String managementNumber : managementNumbers) {
-            fetchAssetGenre(managementNumber);
+            fetchAssetMaster(managementNumber);
         }
     }
 
-    private void fetchAssetGenre(@NonNull String managementNumber) {
+    private void fetchAssetMaster(@NonNull String managementNumber) {
         lendingService.getAssetMaster(managementNumber).enqueue(new Callback<AssetMasterResponse>() {
             @Override
             public void onResponse(Call<AssetMasterResponse> call, Response<AssetMasterResponse> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    genreIdByManagementNumber.put(managementNumber, resolveGenreId(response.body()));
+                AssetMasterResponse asset = response.body();
+                if (response.isSuccessful() && asset != null) {
+                    genreIdByManagementNumber.put(managementNumber, resolveGenreId(asset));
+                    assetNameByManagementNumber.put(managementNumber, asset.getName());
                 } else {
                     hasGenreLookupFailures = true;
                 }
@@ -337,6 +341,8 @@ public class LendHistoryActivity extends AppCompatActivity {
         setGenreFilterEnabled(enabled);
         if (enabled) {
             applyGenreFilter();
+        } else if (historyGenresResolved) {
+            adapter.notifyDataSetChanged();
         }
     }
 
@@ -372,6 +378,10 @@ public class LendHistoryActivity extends AppCompatActivity {
     @NonNull
     private String normalizeManagementNumber(String managementNumber) {
         return managementNumber == null ? "" : managementNumber.trim();
+    }
+
+    private String getAssetName(LendResponse item) {
+        return assetNameByManagementNumber.get(normalizeManagementNumber(item.getManagementNumber()));
     }
 
     private void openDetail(@NonNull LendResponse item) {
