@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.lims_v3"
+    namespace = "jp.ac.shibaura_it.dlab.ise.lims_android"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.lims_v3"
+        applicationId = "jp.ac.shibaura_it.dlab.ise.lims_android"
         minSdk = 24
         targetSdk = 35
         versionCode = providers.gradleProperty("releaseVersionCode").map { it.toInt() }.getOrElse(1)
