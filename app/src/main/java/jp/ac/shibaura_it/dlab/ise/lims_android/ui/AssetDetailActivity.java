@@ -5,14 +5,13 @@ import android.text.TextUtils;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import jp.ac.shibaura_it.dlab.ise.lims_android.R;
 import jp.ac.shibaura_it.dlab.ise.lims_android.network.AssetResponse;
 import jp.ac.shibaura_it.dlab.ise.lims_android.network.AssetMasterResponse;
 import jp.ac.shibaura_it.dlab.ise.lims_android.network.AssetSetResponse;
 
-public class AssetDetailActivity extends AppCompatActivity {
+public class AssetDetailActivity extends HandheldActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

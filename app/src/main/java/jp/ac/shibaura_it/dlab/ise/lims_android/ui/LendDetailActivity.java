@@ -5,7 +5,6 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import jp.ac.shibaura_it.dlab.ise.lims_android.R;
 import jp.ac.shibaura_it.dlab.ise.lims_android.network.AssetMasterResponse;
@@ -20,7 +19,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class LendDetailActivity extends AppCompatActivity {
+public class LendDetailActivity extends HandheldActivity {
 
     private TextView tvAssetName;
     private TextView tvManagementNumber;

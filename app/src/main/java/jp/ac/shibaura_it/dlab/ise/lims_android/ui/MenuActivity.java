@@ -7,13 +7,12 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import jp.ac.shibaura_it.dlab.ise.lims_android.LoginActivity;
 import jp.ac.shibaura_it.dlab.ise.lims_android.R;
 import jp.ac.shibaura_it.dlab.ise.lims_android.util.AuthSessionManager;
 
-public class MenuActivity extends AppCompatActivity {
+public class MenuActivity extends HandheldActivity {
     private boolean isTerminalMode;
 
     @Override

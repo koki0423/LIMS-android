@@ -4,16 +4,15 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:background="#F5F5F5">
+    android:padding="@dimen/handheld_screen_padding"
+    android:background="@color/business_background">
 
     <TextView
-        android:layout_width="wrap_content"
+        style="@style/Widget.Lims.ScreenTitle"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="備品詳細"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="24dp"/>
+        android:layout_marginBottom="12dp"
+        android:text="備品詳細" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -30,21 +29,20 @@
                 android:layout_height="wrap_content"
                 android:text="製品情報"
                 android:textSize="14sp"
-                android:textColor="#757575"
+                android:textColor="@color/business_text_secondary"
                 android:layout_marginBottom="4dp"/>
 
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Lims.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="2dp"
-                android:layout_marginBottom="24dp">
+                android:layout_marginBottom="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="@dimen/handheld_panel_padding">
 
                     <TextView
                         android:id="@+id/tvDetailName"
@@ -53,7 +51,7 @@
                         android:text="製品名"
                         android:textSize="22sp"
                         android:textStyle="bold"
-                        android:textColor="#000000"
+                        android:textColor="@color/business_text_primary"
                         android:layout_marginBottom="8dp"/>
 
                     <LinearLayout
@@ -91,34 +89,33 @@
                             android:text="-"/>
                     </LinearLayout>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="管理情報"
                 android:textSize="14sp"
-                android:textColor="#757575"
+                android:textColor="@color/business_text_secondary"
                 android:layout_marginBottom="4dp"/>
 
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Lims.Card"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="2dp">
+                android:layout_height="wrap_content">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="@dimen/handheld_panel_padding">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="管理番号"
                         android:textSize="12sp"
-                        android:textColor="#757575"/>
+                        android:textColor="@color/business_text_secondary"/>
                     <TextView
                         android:id="@+id/tvDetailMngNum"
                         android:layout_width="match_parent"
@@ -132,7 +129,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/asset_detail_university_asset_number"
                         android:textSize="12sp"
-                        android:textColor="#757575"/>
+                        android:textColor="@color/business_text_secondary"/>
                     <TextView
                         android:id="@+id/tvDetailUniversityAssetNumber"
                         android:layout_width="match_parent"
@@ -157,7 +154,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="ステータス"
                                 android:textSize="12sp"
-                                android:textColor="#757575"/>
+                                android:textColor="@color/business_text_secondary"/>
                             <TextView
                                 android:id="@+id/tvDetailStatus"
                                 android:layout_width="wrap_content"
@@ -179,7 +176,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="現在数量"
                                 android:textSize="12sp"
-                                android:textColor="#757575"/>
+                                android:textColor="@color/business_text_secondary"/>
                             <TextView
                                 android:id="@+id/tvDetailQuantity"
                                 android:layout_width="wrap_content"
@@ -194,7 +191,7 @@
                         android:layout_height="wrap_content"
                         android:text="保管場所"
                         android:textSize="12sp"
-                        android:textColor="#757575"/>
+                        android:textColor="@color/business_text_secondary"/>
                     <TextView
                         android:id="@+id/tvDetailLocation"
                         android:layout_width="match_parent"
@@ -208,7 +205,7 @@
                         android:layout_height="wrap_content"
                         android:text="シリアルNo."
                         android:textSize="12sp"
-                        android:textColor="#757575"/>
+                        android:textColor="@color/business_text_secondary"/>
                     <TextView
                         android:id="@+id/tvDetailSerial"
                         android:layout_width="match_parent"
@@ -222,7 +219,7 @@
                         android:layout_height="wrap_content"
                         android:text="備考"
                         android:textSize="12sp"
-                        android:textColor="#757575"/>
+                        android:textColor="@color/business_text_secondary"/>
                     <TextView
                         android:id="@+id/tvDetailNotes"
                         android:layout_width="match_parent"
@@ -230,7 +227,7 @@
                         android:text="(なし)"
                         android:textSize="14sp"/>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
     </ScrollView>
@@ -242,6 +239,7 @@
         android:paddingTop="16dp">
         <Button
             android:id="@+id/btnBackDetail"
+            style="@style/Widget.Lims.Button.Secondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="戻る"/>

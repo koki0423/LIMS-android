@@ -10,12 +10,11 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import jp.ac.shibaura_it.dlab.ise.lims_android.R;
 import jp.ac.shibaura_it.dlab.ise.lims_android.util.ApiConfig;
 
-public class SettingsActivity extends AppCompatActivity {
+public class SettingsActivity extends HandheldActivity {
 
     // SharedPreferencesのファイル名とキーの定数定義
     // 他のActivity（ログイン画面や貸出画面）から呼び出すときもこのキーを使います

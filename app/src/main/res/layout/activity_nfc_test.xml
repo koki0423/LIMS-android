@@ -3,22 +3,21 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="32dp"
+    android:padding="@dimen/handheld_screen_padding"
     android:gravity="center">
 
     <TextView
-        android:text="NFCテスト"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="32dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        style="@style/Widget.Lims.ScreenTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="NFCテスト" />
 
     <TextView
         android:id="@+id/tvNfcStatus"
         android:text="準備中..."
         android:textSize="16sp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="10dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>
 
@@ -39,6 +38,7 @@
 
     <Button
         android:id="@+id/btnBackNfcTest"
+        style="@style/Widget.Lims.Button.Secondary"
         android:text="戻る"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>

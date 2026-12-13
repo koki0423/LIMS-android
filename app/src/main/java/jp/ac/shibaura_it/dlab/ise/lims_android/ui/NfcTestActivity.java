@@ -8,10 +8,9 @@ import android.nfc.Tag;
 import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
 import jp.ac.shibaura_it.dlab.ise.lims_android.R;
 
-public class NfcTestActivity extends AppCompatActivity {
+public class NfcTestActivity extends HandheldActivity {
 
     private NfcAdapter nfcAdapter;
     private TextView tvResult;

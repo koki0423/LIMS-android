@@ -1,6 +1,5 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Limsv3" parent="Theme.Material3.DayNight.NoActionBar">
+<resources>
+    <style name="Theme.Limsv3" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/business_primary</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/business_primary_container</item>
@@ -18,8 +17,29 @@
         <item name="colorOutline">@color/business_outline</item>
         <item name="colorError">@color/business_error</item>
         <item name="colorOnError">@color/white</item>
+        <item name="colorErrorContainer">@color/business_error_container</item>
+        <item name="colorOnErrorContainer">@color/business_error</item>
+        <item name="materialButtonStyle">@style/Widget.Lims.Button</item>
+        <item name="editTextStyle">@style/Widget.Lims.Field</item>
+        <item name="spinnerStyle">@style/Widget.Lims.Spinner</item>
         <item name="android:colorBackground">@color/business_background</item>
+        <item name="android:windowBackground">@color/business_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
     </style>
 
-    <style name="Theme.Limsv3" parent="Base.Theme.Limsv3" />
+    <style name="Theme.Limsv3.Lend">
+        <item name="colorPrimary">@color/business_lend</item>
+        <item name="colorPrimaryContainer">@color/business_lend_container</item>
+        <item name="colorOnPrimaryContainer">@color/business_lend</item>
+    </style>
+
+    <style name="Theme.Limsv3.Return">
+        <item name="colorPrimary">@color/business_return</item>
+        <item name="colorPrimaryContainer">@color/business_return_container</item>
+        <item name="colorOnPrimaryContainer">@color/business_return</item>
+    </style>
 </resources>

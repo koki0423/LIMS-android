@@ -10,11 +10,11 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 
 import jp.ac.shibaura_it.dlab.ise.lims_android.network.AuthApiService;
 import jp.ac.shibaura_it.dlab.ise.lims_android.network.LoginRequest;
 import jp.ac.shibaura_it.dlab.ise.lims_android.network.TokenResponse;
+import jp.ac.shibaura_it.dlab.ise.lims_android.ui.HandheldActivity;
 import jp.ac.shibaura_it.dlab.ise.lims_android.ui.MenuActivity;
 import jp.ac.shibaura_it.dlab.ise.lims_android.ui.SettingsActivity;
 import jp.ac.shibaura_it.dlab.ise.lims_android.util.ApiClientFactory;
@@ -31,7 +31,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class LoginActivity extends AppCompatActivity implements NfcAdapter.ReaderCallback {
+public class LoginActivity extends HandheldActivity implements NfcAdapter.ReaderCallback {
 
     private EditText etUserId;
     private EditText etPassword;

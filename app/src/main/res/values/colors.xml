@@ -2,16 +2,23 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="business_primary">#2F5D7E</color>
-    <color name="business_primary_container">#D9E4EC</color>
-    <color name="business_secondary">#4C6472</color>
+    <color name="business_primary">#183B59</color>
+    <color name="business_primary_container">#DDE9F3</color>
+    <color name="business_secondary">#3B546C</color>
+    <color name="business_lend">#174F83</color>
+    <color name="business_lend_container">#DCEBFA</color>
+    <color name="business_return">#155A48</color>
+    <color name="business_return_container">#DCEFE7</color>
     <color name="business_surface">#FFFFFFFF</color>
-    <color name="business_surface_variant">#F4F6F8</color>
-    <color name="business_background">#F7F8FA</color>
-    <color name="business_text_primary">#1F2937</color>
-    <color name="business_text_secondary">#5F6B76</color>
-    <color name="business_outline">#D7DDE2</color>
-    <color name="business_success">#2E7D5A</color>
-    <color name="business_error">#B04A4A</color>
-    <color name="business_button_neutral">#E5E7EB</color>
+    <color name="business_surface_variant">#F0F5F9</color>
+    <color name="business_background">#E5EDF4</color>
+    <color name="business_text_primary">#142B40</color>
+    <color name="business_text_secondary">#405970</color>
+    <color name="business_outline">#7E93A7</color>
+    <color name="business_field_outline">#637C91</color>
+    <color name="business_success">#155A48</color>
+    <color name="business_error">#9E3031</color>
+    <color name="business_error_container">#F9E5E5</color>
+    <color name="business_warning_container">#F9EDCF</color>
+    <color name="business_button_neutral">#DBE4EB</color>
 </resources>

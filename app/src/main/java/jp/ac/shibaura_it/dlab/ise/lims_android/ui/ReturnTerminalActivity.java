@@ -1,6 +1,5 @@
 package jp.ac.shibaura_it.dlab.ise.lims_android.ui;
 
-import android.graphics.Color;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
@@ -11,7 +10,6 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import jp.ac.shibaura_it.dlab.ise.lims_android.R;
 import jp.ac.shibaura_it.dlab.ise.lims_android.network.CreateReturnRequest;
@@ -27,7 +25,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class ReturnTerminalActivity extends AppCompatActivity {
+public class ReturnTerminalActivity extends HandheldActivity {
 
     private EditText etEquipmentCode;
     private TextView tvActionResult;
@@ -49,7 +47,8 @@ public class ReturnTerminalActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
         btnExecute.setOnClickListener(v -> executeReturnProcess());
 
-        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
+                | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         etEquipmentCode.setShowSoftInputOnFocus(false);
 
         etEquipmentCode.setOnEditorActionListener((v, actionId, event) -> {
@@ -156,11 +155,11 @@ public class ReturnTerminalActivity extends AppCompatActivity {
         tvActionResult.setText(message);
 
         if (isSuccess) {
-            tvActionResult.setTextColor(Color.WHITE);
-            tvActionResult.setBackgroundColor(Color.parseColor("#4CAF50"));
+            tvActionResult.setTextColor(getColor(R.color.business_success));
+            tvActionResult.setBackgroundResource(R.drawable.bg_handheld_result_success);
         } else {
-            tvActionResult.setTextColor(Color.WHITE);
-            tvActionResult.setBackgroundColor(Color.parseColor("#F44336"));
+            tvActionResult.setTextColor(getColor(R.color.business_error));
+            tvActionResult.setBackgroundResource(R.drawable.bg_handheld_result_error);
         }
     }
 

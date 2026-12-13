@@ -7,14 +7,13 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 
 import jp.ac.shibaura_it.dlab.ise.lims_android.R;
 import jp.ac.shibaura_it.dlab.ise.lims_android.util.CameraPermissionHelper;
 import com.journeyapps.barcodescanner.CaptureManager;
 import com.journeyapps.barcodescanner.DecoratedBarcodeView;
 
-public class CameraTestActivity extends AppCompatActivity {
+public class CameraTestActivity extends HandheldActivity {
     private static final int CAMERA_PERMISSION_REQUEST_CODE = 1003;
 
     private CaptureManager capture;

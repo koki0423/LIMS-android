@@ -1,94 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/svRoot"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:padding="16dp">
+    android:orientation="vertical"
+    android:padding="@dimen/handheld_screen_padding">
 
-    <LinearLayout
-        android:id="@+id/root"
+    <TextView
+        style="@style/Widget.Lims.ScreenTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_marginBottom="12dp"
+        android:text="貸出" />
 
-        <!-- 備品番号 -->
-        <TextView
-            android:id="@+id/tvEquipmentLabel"
-            android:layout_width="wrap_content"
+    <ScrollView
+        android:id="@+id/svRoot"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:id="@+id/root"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="備品番号"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
+            android:orientation="vertical">
 
-        <!-- スキャナ入力を受ける（見た目は表示ボックス） -->
-        <EditText
-            android:id="@+id/etEquipmentCode"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:background="@drawable/bg_field"
-            android:hint="スキャンしてください"
-            android:inputType="textVisiblePassword"
-            android:singleLine="true"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:imeOptions="actionDone" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_handheld_panel"
+                android:orientation="vertical"
+                android:padding="@dimen/handheld_panel_padding">
 
-        <!-- 貸出先 -->
-        <TextView
-            android:id="@+id/tvBorrowerLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="貸出先 学籍番号"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginTop="22dp"
-            android:layout_marginBottom="8dp" />
+                <TextView
+                    android:id="@+id/tvEquipmentLabel"
+                    style="@style/Widget.Lims.SectionLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:labelFor="@id/etEquipmentCode"
+                    android:text="備品番号" />
 
-        <!-- NFCで埋まる欄（必要なら手入力の逃げも可能） -->
-        <EditText
-            android:id="@+id/etBorrowerId"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:background="@drawable/bg_field"
-            android:hint="学生証（NFC）をかざしてください"
-            android:inputType="textVisiblePassword"
-            android:singleLine="true"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:imeOptions="actionDone" />
+                <EditText
+                    android:id="@+id/etEquipmentCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="スキャンしてください"
+                    android:imeOptions="actionDone"
+                    android:inputType="textVisiblePassword"
+                    android:singleLine="true"
+                    android:textSize="18sp" />
 
-        <!-- 実行結果（OK/NG等） -->
-        <TextView
-            android:id="@+id/tvActionResult"
-            android:layout_width="match_parent"
-            android:layout_height="72dp"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_field"
-            android:gravity="center"
-            android:padding="12dp"
-            android:text="OK/NG表示"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvBorrowerLabel"
+                    style="@style/Widget.Lims.SectionLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp"
+                    android:labelFor="@id/etBorrowerId"
+                    android:text="貸出先 学籍番号" />
 
-        <!-- 実行ボタン -->
-        <Button
-            android:id="@+id/btnExecute"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="18dp"
-            android:text="実行"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+                <EditText
+                    android:id="@+id/etBorrowerId"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="学生証（NFC）をかざしてください"
+                    android:imeOptions="actionDone"
+                    android:inputType="textVisiblePassword"
+                    android:singleLine="true" />
+            </LinearLayout>
 
-        <!-- 下段：戻る（指定のButton形を踏襲、idだけ変更） -->
+            <TextView
+                android:id="@+id/tvActionResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/bg_handheld_panel"
+                android:gravity="center"
+                android:minHeight="64dp"
+                android:padding="12dp"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:text="OK/NG表示" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
         <Button
             android:id="@+id/btnBack"
+            style="@style/Widget.Lims.Button.Secondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginEnd="8dp"
+            android:minWidth="76dp"
             android:text="戻る" />
 
+        <Button
+            android:id="@+id/btnExecute"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="実行" />
     </LinearLayout>
-</ScrollView>
+</LinearLayout>

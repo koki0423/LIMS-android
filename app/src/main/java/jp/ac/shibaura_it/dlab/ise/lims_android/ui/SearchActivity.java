@@ -22,7 +22,6 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import jp.ac.shibaura_it.dlab.ise.lims_android.R;
 import jp.ac.shibaura_it.dlab.ise.lims_android.network.AssetSetResponse;
@@ -41,7 +40,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class SearchActivity extends AppCompatActivity {
+public class SearchActivity extends HandheldActivity {
     private static final String ALL_GENRES_LABEL = "すべて";
     private static final String DEFAULT_PROMPT_MESSAGE = "管理番号または備品名を入力してください";
 
@@ -101,7 +100,8 @@ public class SearchActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search);
-        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
+                | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
 
         rgSearchTarget = findViewById(R.id.rgSearchTarget);
         etQuery = findViewById(R.id.etSearchQuery);
@@ -501,7 +501,9 @@ public class SearchActivity extends AppCompatActivity {
     private void addMessageView(String message) {
         TextView tv = new TextView(this);
         tv.setText(message);
-        tv.setPadding(16, 16, 16, 16);
+        tv.setBackgroundResource(R.drawable.bg_handheld_panel);
+        int padding = getResources().getDimensionPixelSize(R.dimen.handheld_panel_padding);
+        tv.setPadding(padding, padding, padding, padding);
         resultContainer.addView(tv);
     }
 

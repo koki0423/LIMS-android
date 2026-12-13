@@ -3,38 +3,42 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="@dimen/handheld_screen_padding">
 
     <TextView
         android:id="@+id/tvReturnHistoryTitle"
-        android:layout_width="wrap_content"
+        style="@style/Widget.Lims.ScreenTitle"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:text="返却履歴"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:layout_marginBottom="10dp"
+        android:text="返却履歴" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="4dp"
-        android:text="履歴一覧"
-        android:textSize="14sp" />
-
-    <TextView
-        android:id="@+id/tvReturnHistorySummary"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
-        android:text="読み込み中..."
-        android:textColor="#757575" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/Widget.Lims.SectionLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="履歴一覧" />
+
+        <TextView
+            android:id="@+id/tvReturnHistorySummary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="読み込み中..."
+            android:textColor="@color/business_text_secondary" />
+    </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:background="#FAFAFA"
-        android:padding="4dp">
+        android:layout_weight="1">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvReturnHistory"
@@ -48,22 +52,20 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:accessibilityLiveRegion="polite"
+            android:background="@drawable/bg_handheld_panel"
             android:gravity="center"
-            android:padding="24dp"
+            android:padding="@dimen/handheld_panel_padding"
             android:text="返却ログがありません"
             android:visibility="gone" />
     </FrameLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <Button
+        android:id="@+id/btnBackReturnHistory"
+        style="@style/Widget.Lims.Button.Secondary"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:paddingTop="16dp">
-
-        <Button
-            android:id="@+id/btnBackReturnHistory"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="戻る" />
-    </LinearLayout>
+        android:layout_marginTop="8dp"
+        android:minWidth="76dp"
+        android:text="戻る" />
 </LinearLayout>

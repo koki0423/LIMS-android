@@ -3,15 +3,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="@dimen/handheld_screen_padding">
 
     <TextView
-        android:layout_width="wrap_content"
+        style="@style/Widget.Lims.ScreenTitle"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:text="返却詳細"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:layout_marginBottom="12dp"
+        android:text="返却詳細" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -25,6 +24,8 @@
 
             <TextView
                 android:id="@+id/tvReturnDetailLoadStatus"
+                android:background="@drawable/bg_handheld_panel"
+                android:padding="@dimen/handheld_panel_padding"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:accessibilityLiveRegion="polite"
@@ -32,6 +33,8 @@
 
             <LinearLayout
                 android:id="@+id/returnDetailContent"
+                android:background="@drawable/bg_handheld_panel"
+                android:padding="@dimen/handheld_panel_padding"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -41,14 +44,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="備品名"
-                    android:textColor="#757575"
+                    android:textColor="@color/business_text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvReturnDetailAssetName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="10dp"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -56,105 +59,105 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="管理番号"
-                    android:textColor="#757575"
+                    android:textColor="@color/business_text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvReturnDetailManagementNumber"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="10dp"
                     android:textSize="16sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="借受者ID"
-                    android:textColor="#757575"
+                    android:textColor="@color/business_text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvReturnDetailBorrower"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="10dp"
                     android:textSize="16sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="貸出日時"
-                    android:textColor="#757575"
+                    android:textColor="@color/business_text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvReturnDetailLentAt"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="10dp"
                     android:textSize="16sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="返却日時"
-                    android:textColor="#757575"
+                    android:textColor="@color/business_text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvReturnDetailReturnedAt"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="10dp"
                     android:textSize="16sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="返却数"
-                    android:textColor="#757575"
+                    android:textColor="@color/business_text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvReturnDetailQuantity"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="10dp"
                     android:textSize="16sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="処理者ID"
-                    android:textColor="#757575"
+                    android:textColor="@color/business_text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvReturnDetailProcessedBy"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="10dp"
                     android:textSize="16sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="備考"
-                    android:textColor="#757575"
+                    android:textColor="@color/business_text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvReturnDetailNote"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="10dp"
                     android:textSize="16sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="返却ID"
-                    android:textColor="#757575"
+                    android:textColor="@color/business_text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
@@ -168,6 +171,7 @@
 
     <Button
         android:id="@+id/btnBackReturnDetail"
+        style="@style/Widget.Lims.Button.Secondary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"

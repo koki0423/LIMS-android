@@ -13,7 +13,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 
 import jp.ac.shibaura_it.dlab.ise.lims_android.R;
 import jp.ac.shibaura_it.dlab.ise.lims_android.network.AssetMasterResponse;
@@ -34,7 +33,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class LendingActivity extends AppCompatActivity implements NfcAdapter.ReaderCallback {
+public class LendingActivity extends HandheldActivity implements NfcAdapter.ReaderCallback {
     private static final int CAMERA_PERMISSION_REQUEST_CODE = 1001;
 
     private CaptureManager capture;

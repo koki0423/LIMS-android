@@ -2,7 +2,15 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/black"
     android:orientation="vertical">
+
+    <TextView
+        style="@style/Widget.Lims.ScreenTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorPrimary"
+        android:text="QR読み取りテスト" />
 
     <com.journeyapps.barcodescanner.DecoratedBarcodeView
         android:id="@+id/zxing_barcode_scanner_test"
@@ -13,21 +21,25 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp"
-        android:gravity="center"
-        android:background="#000000">
+        android:background="?attr/colorPrimary"
+        android:orientation="horizontal"
+        android:padding="@dimen/handheld_screen_padding">
 
         <Button
             android:id="@+id/btnBackCameraTest"
-            android:layout_width="wrap_content"
+            style="@style/Widget.Lims.Button.Secondary"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="戻る"
-            android:layout_marginEnd="16dp"/>
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="戻る" />
 
         <Button
             android:id="@+id/btnLightTest"
-            android:layout_width="wrap_content"
+            style="@style/Widget.Lims.Button.Tonal"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:text="ライトON" />
     </LinearLayout>
 </LinearLayout>

@@ -1,70 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/svRoot"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:padding="16dp">
+    android:orientation="vertical"
+    android:padding="@dimen/handheld_screen_padding">
 
-    <LinearLayout
-        android:id="@+id/root"
+    <TextView
+        style="@style/Widget.Lims.ScreenTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_marginBottom="12dp"
+        android:text="返却" />
 
-        <!-- 備品番号 -->
-        <TextView
-            android:layout_width="wrap_content"
+    <ScrollView
+        android:id="@+id/svRoot"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:id="@+id/root"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="備品番号"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
+            android:orientation="vertical">
 
-        <!-- スキャナ入力（末尾改行で確定） -->
-        <EditText
-            android:id="@+id/etEquipmentCode"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:background="@drawable/bg_field"
-            android:hint="スキャンしてください"
-            android:inputType="textVisiblePassword"
-            android:singleLine="true"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:imeOptions="actionDone" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_handheld_panel"
+                android:orientation="vertical"
+                android:padding="@dimen/handheld_panel_padding">
 
-        <!-- 実行結果（OK/NG等） -->
-        <TextView
-            android:id="@+id/tvActionResult"
-            android:layout_width="match_parent"
-            android:layout_height="72dp"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_field"
-            android:gravity="center"
-            android:padding="12dp"
-            android:text=""
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:visibility="gone" />
+                <TextView
+                    style="@style/Widget.Lims.SectionLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:labelFor="@id/etEquipmentCode"
+                    android:text="備品番号" />
 
-        <!-- 実行ボタン -->
-        <Button
-            android:id="@+id/btnExecute"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="18dp"
-            android:text="実行"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+                <EditText
+                    android:id="@+id/etEquipmentCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="スキャンしてください"
+                    android:imeOptions="actionDone"
+                    android:inputType="textVisiblePassword"
+                    android:singleLine="true"
+                    android:textSize="18sp" />
+            </LinearLayout>
 
-        <!-- 戻る -->
+            <TextView
+                android:id="@+id/tvActionResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/bg_handheld_panel"
+                android:gravity="center"
+                android:minHeight="64dp"
+                android:padding="12dp"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
         <Button
             android:id="@+id/btnBack"
+            style="@style/Widget.Lims.Button.Secondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginEnd="8dp"
+            android:minWidth="76dp"
             android:text="戻る" />
 
+        <Button
+            android:id="@+id/btnExecute"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="実行" />
     </LinearLayout>
-</ScrollView>
+</LinearLayout>

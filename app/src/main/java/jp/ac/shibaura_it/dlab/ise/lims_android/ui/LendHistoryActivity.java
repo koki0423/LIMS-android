@@ -11,7 +11,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -35,7 +34,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class LendHistoryActivity extends AppCompatActivity {
+public class LendHistoryActivity extends HandheldActivity {
     private static final String ALL_GENRES_LABEL = "すべて";
 
     private static final class GenreOption {

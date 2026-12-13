@@ -1,6 +1,5 @@
 package jp.ac.shibaura_it.dlab.ise.lims_android.ui;
 
-import android.graphics.Color;
 import android.nfc.NfcAdapter;
 import android.nfc.Tag;
 import android.os.Bundle;
@@ -14,7 +13,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 
 import jp.ac.shibaura_it.dlab.ise.lims_android.R;
 import jp.ac.shibaura_it.dlab.ise.lims_android.network.CreateLendRequest;
@@ -26,7 +24,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class LendingTerminalActivity extends AppCompatActivity implements NfcAdapter.ReaderCallback {
+public class LendingTerminalActivity extends HandheldActivity implements NfcAdapter.ReaderCallback {
 
     private EditText etEquipmentCode;
     private EditText etBorrowerId;
@@ -50,7 +48,8 @@ public class LendingTerminalActivity extends AppCompatActivity implements NfcAda
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         btnExecute.setOnClickListener(v -> executeLend());
 
-        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
+                | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         etEquipmentCode.setShowSoftInputOnFocus(false);
         etBorrowerId.setShowSoftInputOnFocus(false);
 
@@ -194,11 +193,11 @@ public class LendingTerminalActivity extends AppCompatActivity implements NfcAda
         tvActionResult.setText(message);
 
         if (isSuccess) {
-            tvActionResult.setTextColor(Color.WHITE);
-            tvActionResult.setBackgroundColor(Color.parseColor("#4CAF50"));
+            tvActionResult.setTextColor(getColor(R.color.business_success));
+            tvActionResult.setBackgroundResource(R.drawable.bg_handheld_result_success);
         } else {
-            tvActionResult.setTextColor(Color.WHITE);
-            tvActionResult.setBackgroundColor(Color.parseColor("#F44336"));
+            tvActionResult.setTextColor(getColor(R.color.business_error));
+            tvActionResult.setBackgroundResource(R.drawable.bg_handheld_result_error);
         }
     }
 
