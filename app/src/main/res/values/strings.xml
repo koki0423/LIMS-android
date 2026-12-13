@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">lims-v3</string>
+    <string name="app_name">LIMS</string>
     <string name="search_mode_management_number">管理番号</string>
     <string name="search_mode_keyword">キーワード</string>
     <string name="search_hint_management_number">スキャン／番号全体</string>
