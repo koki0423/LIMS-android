@@ -1,3 +1,23 @@
 <resources>
-    <string name="app_name">lims-v3</string>
+    <string name="app_name">LIMS</string>
+    <string name="search_mode_management_number">管理番号</string>
+    <string name="search_mode_keyword">キーワード</string>
+    <string name="search_hint_management_number">スキャン／番号全体</string>
+    <string name="search_hint_keyword">備品名・型番など</string>
+    <string name="search_genre_label">ジャンル</string>
+    <string name="search_submit">検索</string>
+    <string name="search_clear">クリア</string>
+    <string name="asset_detail_university_asset_number">大学資産管理番号</string>
+    <string name="asset_detail_university_asset_number_missing">登録なし</string>
+    <string name="history_empty_with_status">履歴がまだありません（%1$d）</string>
+    <string name="history_card_management_number">管理番号 %1$s</string>
+    <string name="history_card_borrower">借受者 %1$s</string>
+    <string name="lend_history_date">貸出日時 %1$s</string>
+    <string name="lend_history_quantity">貸出数 %1$d</string>
+    <string name="return_history_date">返却日時 %1$s</string>
+    <string name="return_history_quantity">返却数 %1$d</string>
+    <string name="return_detail_missing_key">返却IDを取得できませんでした</string>
+    <string name="return_detail_load_error">返却詳細を取得できませんでした（%1$d）</string>
+    <string name="return_detail_empty">返却詳細が見つかりませんでした</string>
+    <string name="return_detail_network_error">通信エラーが発生しました</string>
 </resources>

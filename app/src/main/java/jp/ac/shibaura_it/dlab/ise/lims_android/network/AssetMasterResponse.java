@@ -11,6 +11,9 @@ public class AssetMasterResponse implements Serializable {
     @SerializedName("management_number")
     private String managementNumber;
 
+    @SerializedName("university_asset_number")
+    private String universityAssetNumber;
+
     @SerializedName("name")
     private String name;
 
@@ -49,6 +52,7 @@ public class AssetMasterResponse implements Serializable {
     // Getter
     public long getAssetMasterId() { return assetMasterId; }
     public String getManagementNumber() { return managementNumber; }
+    public String getUniversityAssetNumber() { return universityAssetNumber; }
     public String getName() { return name; }
     public long getManagementCategoryId() { return managementCategoryId; }
     public String getManufacturer() { return manufacturer; }

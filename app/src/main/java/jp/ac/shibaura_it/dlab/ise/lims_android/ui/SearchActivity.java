@@ -4,16 +4,19 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
+import android.text.InputType;
 import android.text.TextWatcher;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -41,14 +44,10 @@ import retrofit2.Response;
 public class SearchActivity extends AppCompatActivity {
     private static final String ALL_GENRES_LABEL = "すべて";
     private static final String DEFAULT_PROMPT_MESSAGE = "管理番号または備品名を入力してください";
-    private static final String MANAGEMENT_NUMBER_HINT = "例: OFS-20250901-0001";
-    private static final String ASSET_NAME_HINT = "例: MacBook";
-    private static final String MANAGEMENT_NUMBER_NOTE = "管理番号は完全一致で検索します";
-    private static final String ASSET_NAME_NOTE = "備品名は部分一致で検索します";
 
-    private enum SearchMode {
+    enum SearchMode {
         MANAGEMENT_NUMBER,
-        ASSET_NAME
+        KEYWORD
     }
 
     private enum ScreenState {
@@ -77,12 +76,12 @@ public class SearchActivity extends AppCompatActivity {
 
     private RadioGroup rgSearchTarget;
     private EditText etQuery;
-    private TextView tvSearchModeNote;
+    private View genreFilter;
     private Spinner spinnerGenre;
     private LinearLayout resultContainer;
     private TextView tvSearchSummary;
     private TextView tvInitStatus;
-    private ProgressBar progressInit;
+    private View initProgressContainer;
     private LinearLayout initErrorContainer;
     private TextView tvInitError;
     private Button btnRetryInit;
@@ -102,15 +101,16 @@ public class SearchActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
 
         rgSearchTarget = findViewById(R.id.rgSearchTarget);
         etQuery = findViewById(R.id.etSearchQuery);
-        tvSearchModeNote = findViewById(R.id.tvSearchModeNote);
+        genreFilter = findViewById(R.id.layoutSearchGenreFilter);
         spinnerGenre = findViewById(R.id.spinnerGenre);
         resultContainer = findViewById(R.id.searchResultContainer);
         tvSearchSummary = findViewById(R.id.tvSearchSummary);
         tvInitStatus = findViewById(R.id.tvSearchInitStatus);
-        progressInit = findViewById(R.id.progressSearchInit);
+        initProgressContainer = findViewById(R.id.layoutSearchInitProgress);
         initErrorContainer = findViewById(R.id.layoutSearchInitError);
         tvInitError = findViewById(R.id.tvSearchInitError);
         btnRetryInit = findViewById(R.id.btnRetrySearchInit);
@@ -125,30 +125,22 @@ public class SearchActivity extends AppCompatActivity {
         findViewById(R.id.btnBackSearch).setOnClickListener(v -> finish());
         btnRetryInit.setOnClickListener(v -> initializeGenres(true));
 
-        btnExec.setOnClickListener(v -> {
-            String query = etQuery.getText().toString().trim();
-            if (query.isEmpty()) {
-                Toast.makeText(this, DEFAULT_PROMPT_MESSAGE, Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-            imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
-            performSearch(query);
-        });
-
+        btnExec.setOnClickListener(v -> submitSearch());
         btnClear.setOnClickListener(v -> resetSearchForm());
         bindGenrePlaceholder();
         showReadyState(true);
         initializeGenres(false);
+        etQuery.requestFocus();
     }
 
     private void setupSearchTarget() {
         rgSearchTarget.setOnCheckedChangeListener((group, checkedId) -> {
-            currentMode = checkedId == R.id.rbSearchByName
-                    ? SearchMode.ASSET_NAME
+            currentMode = checkedId == R.id.rbSearchByKeyword
+                    ? SearchMode.KEYWORD
                     : SearchMode.MANAGEMENT_NUMBER;
             updateSearchModeUi();
+            renderHeaderState();
+            updateFormEnabled();
             if (screenState == ScreenState.READY) {
                 renderMessage(DEFAULT_PROMPT_MESSAGE);
             }
@@ -157,6 +149,23 @@ public class SearchActivity extends AppCompatActivity {
     }
 
     private void setupInput() {
+        etQuery.setOnEditorActionListener((v, actionId, event) -> {
+            if (event != null) {
+                int keyCode = event.getKeyCode();
+                if (keyCode != KeyEvent.KEYCODE_ENTER && keyCode != KeyEvent.KEYCODE_NUMPAD_ENTER) {
+                    return false;
+                }
+                if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                    submitSearch();
+                }
+                return true;
+            }
+            if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE) {
+                submitSearch();
+                return true;
+            }
+            return false;
+        });
         etQuery.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -185,19 +194,17 @@ public class SearchActivity extends AppCompatActivity {
     }
 
     private void updateSearchModeUi() {
-        if (currentMode == SearchMode.ASSET_NAME) {
-            etQuery.setHint(ASSET_NAME_HINT);
-            tvSearchModeNote.setText(ASSET_NAME_NOTE);
-        } else {
-            etQuery.setHint(MANAGEMENT_NUMBER_HINT);
-            tvSearchModeNote.setText(MANAGEMENT_NUMBER_NOTE);
-        }
+        boolean keywordMode = currentMode == SearchMode.KEYWORD;
+        etQuery.setHint(keywordMode ? R.string.search_hint_keyword : R.string.search_hint_management_number);
+        etQuery.setInputType(keywordMode ? InputType.TYPE_CLASS_TEXT
+                : InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        genreFilter.setVisibility(keywordMode ? View.VISIBLE : View.GONE);
     }
 
     private void updateActionButtons() {
         boolean canInteract = screenState != ScreenState.SEARCHING && !hasBlockingSetupError;
         boolean hasQuery = !etQuery.getText().toString().trim().isEmpty();
-        boolean hasGenreFilter = hasSelectedGenreFilter();
+        boolean hasGenreFilter = currentMode == SearchMode.KEYWORD && getSelectedGenreId() != null;
         boolean hasRenderedState = !"-".contentEquals(tvSearchSummary.getText());
 
         btnExec.setEnabled(canInteract && hasQuery);
@@ -211,12 +218,27 @@ public class SearchActivity extends AppCompatActivity {
         if (spinnerGenre.getAdapter() != null && spinnerGenre.getAdapter().getCount() > 0) {
             spinnerGenre.setSelection(0);
         }
-        currentMode = SearchMode.MANAGEMENT_NUMBER;
-        updateSearchModeUi();
         if (screenState == ScreenState.READY) {
             renderMessage(DEFAULT_PROMPT_MESSAGE);
         }
         updateActionButtons();
+        etQuery.requestFocus();
+    }
+
+    private void submitSearch() {
+        if (screenState != ScreenState.READY || hasBlockingSetupError) {
+            return;
+        }
+
+        String query = etQuery.getText().toString().trim();
+        if (query.isEmpty()) {
+            Toast.makeText(this, DEFAULT_PROMPT_MESSAGE, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        imm.hideSoftInputFromWindow(etQuery.getWindowToken(), 0);
+        performSearch(buildSearchQueryMap(currentMode, query, getSelectedGenreId()));
     }
 
     private void initializeGenres(boolean forceRefresh) {
@@ -294,7 +316,7 @@ public class SearchActivity extends AppCompatActivity {
         spinnerGenre.setAdapter(genreAdapter);
     }
 
-    private void performSearch(String query) {
+    private void performSearch(Map<String, String> queryMap) {
         showSearchingState();
 
         final SearchApiService service;
@@ -305,7 +327,7 @@ public class SearchActivity extends AppCompatActivity {
             return;
         }
 
-        service.searchAssets(buildSearchQueryMap(query)).enqueue(new Callback<List<AssetSetResponse>>() {
+        service.searchAssets(queryMap).enqueue(new Callback<List<AssetSetResponse>>() {
             @Override
             public void onResponse(Call<List<AssetSetResponse>> call, Response<List<AssetSetResponse>> response) {
                 if (!response.isSuccessful()) {
@@ -332,17 +354,15 @@ public class SearchActivity extends AppCompatActivity {
         });
     }
 
-    private Map<String, String> buildSearchQueryMap(String query) {
+    static Map<String, String> buildSearchQueryMap(SearchMode mode, String query, Long genreId) {
         Map<String, String> queryMap = new LinkedHashMap<>();
-        if (currentMode == SearchMode.ASSET_NAME) {
-            queryMap.put("name", query);
+        if (mode == SearchMode.KEYWORD) {
+            queryMap.put("q", query);
+            if (genreId != null) {
+                queryMap.put("genre_id", String.valueOf(genreId));
+            }
         } else {
             queryMap.put("management_number", query);
-        }
-
-        GenreOption selectedGenre = (GenreOption) spinnerGenre.getSelectedItem();
-        if (selectedGenre != null && selectedGenre.getGenreId() != null) {
-            queryMap.put("genre_id", String.valueOf(selectedGenre.getGenreId()));
         }
         return queryMap;
     }
@@ -424,29 +444,26 @@ public class SearchActivity extends AppCompatActivity {
 
     private void renderHeaderState() {
         if (screenState == ScreenState.SEARCHING) {
-            progressInit.setVisibility(View.VISIBLE);
-            tvInitStatus.setVisibility(View.VISIBLE);
+            initProgressContainer.setVisibility(View.VISIBLE);
             tvInitStatus.setText("検索中です");
             initErrorContainer.setVisibility(View.GONE);
             return;
         }
 
-        if (isGenreLoading) {
-            progressInit.setVisibility(View.VISIBLE);
-            tvInitStatus.setVisibility(View.VISIBLE);
+        if (isGenreLoading && currentMode == SearchMode.KEYWORD) {
+            initProgressContainer.setVisibility(View.VISIBLE);
             tvInitStatus.setText("ジャンル一覧を取得しています");
             initErrorContainer.setVisibility(View.GONE);
             return;
         }
 
-        progressInit.setVisibility(View.GONE);
-        tvInitStatus.setVisibility(View.GONE);
+        initProgressContainer.setVisibility(View.GONE);
         if (hasBlockingSetupError) {
             initErrorContainer.setVisibility(View.VISIBLE);
             tvInitError.setText(blockingSetupErrorMessage);
             return;
         }
-        if (hasGenreLoadError) {
+        if (hasGenreLoadError && currentMode == SearchMode.KEYWORD) {
             initErrorContainer.setVisibility(View.VISIBLE);
             tvInitError.setText(genreLoadErrorMessage + "\nジャンル指定なしで検索できます");
         } else {
@@ -458,7 +475,7 @@ public class SearchActivity extends AppCompatActivity {
         boolean enabled = screenState != ScreenState.SEARCHING && !hasBlockingSetupError;
         setRadioGroupEnabled(rgSearchTarget, enabled);
         etQuery.setEnabled(enabled);
-        spinnerGenre.setEnabled(enabled && isGenreAvailable);
+        spinnerGenre.setEnabled(enabled && isGenreAvailable && currentMode == SearchMode.KEYWORD);
     }
 
     private void renderResults(List<AssetSetResponse> results) {
@@ -495,9 +512,9 @@ public class SearchActivity extends AppCompatActivity {
         }
     }
 
-    private boolean hasSelectedGenreFilter() {
+    private Long getSelectedGenreId() {
         GenreOption selectedGenre = (GenreOption) spinnerGenre.getSelectedItem();
-        return selectedGenre != null && selectedGenre.getGenreId() != null;
+        return selectedGenre == null ? null : selectedGenre.getGenreId();
     }
 
     private String getGenre(AssetSetResponse item) {

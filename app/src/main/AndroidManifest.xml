@@ -37,6 +37,7 @@
         <activity android:name=".ui.ReturnActivity" android:screenOrientation="portrait"/>
         <activity android:name=".ui.ReturnHistoryActivity" android:screenOrientation="portrait"/>
         <activity android:name=".ui.LendDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:name=".ui.ReturnDetailActivity" android:screenOrientation="portrait"/>
         <activity android:name=".ui.AssetDetailActivity" android:screenOrientation="portrait"/>
         <activity android:name=".ui.NfcTestActivity" android:screenOrientation="portrait"/>
         <activity android:name=".ui.CameraTestActivity" android:screenOrientation="portrait"/>

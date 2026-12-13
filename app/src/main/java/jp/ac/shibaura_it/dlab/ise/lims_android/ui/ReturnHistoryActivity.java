@@ -1,5 +1,6 @@
 package jp.ac.shibaura_it.dlab.ise.lims_android.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -15,6 +16,7 @@ import jp.ac.shibaura_it.dlab.ise.lims_android.network.ReturnResponse;
 import jp.ac.shibaura_it.dlab.ise.lims_android.network.ReturningApiService;
 import jp.ac.shibaura_it.dlab.ise.lims_android.util.ApiClientFactory;
 
+import java.util.Collections;
 import java.util.List;
 
 import retrofit2.Call;
@@ -38,7 +40,7 @@ public class ReturnHistoryActivity extends AppCompatActivity {
         historyRecyclerView = findViewById(R.id.rvReturnHistory);
         emptyView = findViewById(R.id.tvReturnHistoryEmpty);
         summaryView = findViewById(R.id.tvReturnHistorySummary);
-        adapter = new ReturnHistoryAdapter(this);
+        adapter = new ReturnHistoryAdapter(this, this::openDetail);
         historyRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         historyRecyclerView.setAdapter(adapter);
 
@@ -59,11 +61,13 @@ public class ReturnHistoryActivity extends AppCompatActivity {
         service.getReturnHistory().enqueue(new Callback<List<ReturnResponse>>() {
             @Override
             public void onResponse(Call<List<ReturnResponse>> call, Response<List<ReturnResponse>> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    renderHistory(response.body());
-                } else {
+                if (!response.isSuccessful()) {
                     showErrorState("返却ログを取得できませんでした (" + response.code() + ")");
+                    return;
                 }
+
+                List<ReturnResponse> items = response.body();
+                renderHistory(items == null ? Collections.emptyList() : items, response.code());
             }
 
             @Override
@@ -74,12 +78,12 @@ public class ReturnHistoryActivity extends AppCompatActivity {
         });
     }
 
-    private void renderHistory(List<ReturnResponse> items) {
+    private void renderHistory(List<ReturnResponse> items, int responseCode) {
         adapter.submitItems(items);
         boolean isEmpty = items.isEmpty();
         summaryView.setText(items.size() + "件");
         historyRecyclerView.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
-        emptyView.setText("返却ログがありません");
+        emptyView.setText(getString(R.string.history_empty_with_status, responseCode));
         emptyView.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
     }
 
@@ -94,5 +98,17 @@ public class ReturnHistoryActivity extends AppCompatActivity {
         historyRecyclerView.setVisibility(View.GONE);
         emptyView.setText(message);
         emptyView.setVisibility(View.VISIBLE);
+    }
+
+    private void openDetail(ReturnResponse item) {
+        String returnKey = item.getReturnKey();
+        if (returnKey == null) {
+            Toast.makeText(this, R.string.return_detail_missing_key, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Intent intent = new Intent(this, ReturnDetailActivity.class);
+        intent.putExtra(ReturnDetailActivity.EXTRA_RETURN_KEY, returnKey);
+        startActivity(intent);
     }
 }

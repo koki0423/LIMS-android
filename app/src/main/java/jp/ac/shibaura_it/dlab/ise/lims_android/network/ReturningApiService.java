@@ -28,4 +28,7 @@ public interface ReturningApiService {
     // GET /returns
     @GET("returns")
     Call<List<ReturnResponse>> getReturnHistory();
+
+    @GET("returns/{return_key}")
+    Call<ReturnResponse> getReturnDetail(@Path("return_key") String returnKey);
 }

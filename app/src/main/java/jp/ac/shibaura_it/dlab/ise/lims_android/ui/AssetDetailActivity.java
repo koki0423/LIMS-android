@@ -1,6 +1,7 @@
 package jp.ac.shibaura_it.dlab.ise.lims_android.ui;
 
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -42,6 +43,11 @@ public class AssetDetailActivity extends AppCompatActivity {
         }
 
         // --- 2. 管理情報 (Asset) ---
+        String universityAssetNumber = master == null ? null : master.getUniversityAssetNumber();
+        setText(R.id.tvDetailUniversityAssetNumber,
+                TextUtils.isEmpty(universityAssetNumber)
+                        ? getString(R.string.asset_detail_university_asset_number_missing)
+                        : universityAssetNumber);
         AssetResponse asset = data.getAsset();
         if (asset != null) {
             setText(R.id.tvDetailMngNum, asset.getManagementNumber());
