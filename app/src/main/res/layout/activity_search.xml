@@ -75,7 +75,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
-                android:background="@drawable/bg_handheld_panel"
                 android:orientation="vertical"
                 android:padding="10dp">
                 <RadioGroup
@@ -190,7 +189,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@color/business_background"
                 android:paddingBottom="4dp">
             </LinearLayout>
         </LinearLayout>
