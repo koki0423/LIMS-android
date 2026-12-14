@@ -1,0 +1,5 @@
+<resources>
+    <style name="Widget.Lims.ScreenTitle" parent="Base.Widget.Lims.ScreenTitle">
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+</resources>
