@@ -23,7 +23,7 @@ public abstract class HandheldActivity extends AppCompatActivity {
         ViewGroup content = findViewById(android.R.id.content);
         View screen = content.getChildAt(0);
         if (screen.getBackground() == null) {
-            screen.setBackgroundResource(R.color.business_background);
+            screen.setBackgroundResource(R.color.primary_background);
         }
         content.setBackgroundColor(MaterialColors.getColor(content, androidx.appcompat.R.attr.colorPrimary));
         ViewCompat.setOnApplyWindowInsetsListener(content, (view, insets) -> {
