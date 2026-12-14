@@ -108,16 +108,24 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
-                    android:text="備品検索" />
+                    android:text="検索" />
 
                 <Button
-                    android:id="@+id/btnSettings"
+                    android:id="@+id/btnInventory"
                     style="@style/Widget.Lims.Button.Secondary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="設定" />
+                    android:text="@string/inventory_title" />
             </LinearLayout>
+
+            <Button
+                android:id="@+id/btnSettings"
+                style="@style/Widget.Lims.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="設定" />
         </LinearLayout>
     </ScrollView>
 

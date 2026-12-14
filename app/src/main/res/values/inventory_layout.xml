@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 縦の短い端末では、ボタンの高さを維持して見出しと余白を詰める。 -->
+    <dimen name="inventory_vertical_gap">4dp</dimen>
+    <dimen name="inventory_panel_vertical_padding">6dp</dimen>
+    <style name="Widget.Lims.InventoryTitle" parent="Widget.Lims.ScreenTitle">
+        <item name="android:minHeight">40dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
+    </style>
+</resources>

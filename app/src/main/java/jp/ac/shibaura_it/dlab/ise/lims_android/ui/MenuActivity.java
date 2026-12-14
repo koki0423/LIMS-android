@@ -13,8 +13,6 @@ import jp.ac.shibaura_it.dlab.ise.lims_android.R;
 import jp.ac.shibaura_it.dlab.ise.lims_android.util.AuthSessionManager;
 
 public class MenuActivity extends HandheldActivity {
-    private boolean isTerminalMode;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -27,14 +25,13 @@ public class MenuActivity extends HandheldActivity {
 
         // 設定（ターミナルモード）読み込み
         SharedPreferences prefs = getSharedPreferences(SettingsActivity.PREF_NAME, Context.MODE_PRIVATE);
-        isTerminalMode = prefs.getBoolean(SettingsActivity.KEY_TERMINAL_MODE, false);
 
         // 貸出ボタン
         Button btnLending = findViewById(R.id.btnLending);
         btnLending.setOnClickListener(v -> {
             Intent intent;
 
-            if (isTerminalMode) {
+            if (prefs.getBoolean(SettingsActivity.KEY_TERMINAL_MODE, false)) {
                 // ターミナル用（スキャナ入力）へ
                 intent = new Intent(MenuActivity.this, LendingTerminalActivity.class);
             } else {
@@ -58,7 +55,7 @@ public class MenuActivity extends HandheldActivity {
         btnReturn.setOnClickListener(v -> {
             Intent intent;
 
-            if (isTerminalMode) {
+            if (prefs.getBoolean(SettingsActivity.KEY_TERMINAL_MODE, false)) {
                 intent = new Intent(MenuActivity.this, ReturnTerminalActivity.class);
             } else {
                 intent = new Intent(MenuActivity.this, ReturnActivity.class);
@@ -82,6 +79,11 @@ public class MenuActivity extends HandheldActivity {
             startActivity(intent);
         });
 
+
+        findViewById(R.id.btnInventory).setOnClickListener(v -> {
+            boolean terminal = prefs.getBoolean(SettingsActivity.KEY_TERMINAL_MODE, false);
+            startActivity(new Intent(this, terminal ? InventoryTerminalActivity.class : InventoryActivity.class));
+        });
 
         // 設定ボタン
         Button btnSettings =findViewById(R.id.btnSettings);

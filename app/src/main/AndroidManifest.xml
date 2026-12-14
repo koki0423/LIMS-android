@@ -6,6 +6,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.nfc" android:required="true" />
     <!--コード整形禁止-->
     <application
@@ -30,6 +31,10 @@
     <!--コード整形禁止-->
         <!-- 各画面のアクティビティ定義-->
         <activity android:name=".ui.MenuActivity" android:screenOrientation="portrait"/>
+        <activity android:name=".ui.InventoryActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ui.InventoryTerminalActivity" android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity android:name=".ui.InventoryDetailActivity" android:screenOrientation="portrait" />
         <activity android:name=".ui.SearchActivity" android:screenOrientation="portrait"/>
         <activity android:name=".ui.SettingsActivity" android:screenOrientation="portrait"/>
         <activity android:name=".ui.LendingActivity" android:screenOrientation="portrait"

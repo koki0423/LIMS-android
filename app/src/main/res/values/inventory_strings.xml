@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inventory_title">棚卸</string>
+    <string name="inventory_scan_title">棚卸　管理番号の読み取り</string>
+    <string name="inventory_scan_prompt">管理番号をスキャンしてください</string>
+    <string name="inventory_detail_title">棚卸　備品の状態</string>
+    <string name="inventory_loading">ステータス一覧を取得中…</string>
+    <string name="inventory_searching">備品を検索中…</string>
+    <string name="inventory_retry">再試行</string>
+    <string name="inventory_search">検索</string>
+    <string name="inventory_back">戻る</string>
+    <string name="inventory_save">保存</string>
+    <string name="inventory_bad_number">管理番号を1件ずつ読み取ってください。</string>
+    <string name="inventory_url_error">設定で接続先の API URL を確認してください。</string>
+    <string name="inventory_server_old">ステータス一覧を取得できません。接続先とサーバーのバージョンを確認してください。</string>
+    <string name="inventory_status_error">ステータス一覧を取得できませんでした。</string>
+    <string name="inventory_search_error">備品を取得できませんでした。再度読み取ってください。</string>
+    <string name="inventory_missing">該当する備品がありません。管理番号を確認してください。</string>
+    <string name="inventory_choose">%1$s\n対象の備品を選択</string>
+    <string name="inventory_choice">ID %1$d　シリアル番号 %2$s\n%3$s　数量 %4$d　%5$s</string>
+    <string name="inventory_permission">カメラの使用を許可してください。</string>
+    <string name="inventory_no_camera">カメラがありません。設定でターミナルモードをオンにしてください。</string>
+    <string name="inventory_group">選択した備品の全数量（%1$d 点）が変更されます。</string>
+    <string name="inventory_change_status">ステータス変更</string>
+    <string name="inventory_current_status">現在の状態</string>
+    <string name="inventory_management_expanded">展開中</string>
+    <string name="inventory_management_collapsed">折りたたみ中</string>
+    <string name="inventory_selected">✓ %1$s</string>
+    <string name="inventory_locked">この備品の状態は棚卸で変更できません。</string>
+    <string name="inventory_no_options">変更できるステータスがありません。</string>
+    <string name="inventory_saving">保存中…</string>
+    <string name="inventory_saved">「%1$s」に変更しました。</string>
+    <string name="inventory_stale">備品または選択肢が更新されています。戻って再度読み取ってください。</string>
+    <string name="inventory_save_error">保存できませんでした。通信状況を確認して再試行してください。</string>
+    <string name="inventory_unknown">保存結果を確認できません。戻って再度読み取ってください。</string>
+</resources>

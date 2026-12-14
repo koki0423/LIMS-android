@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="inventory_vertical_gap">@dimen/handheld_screen_padding</dimen>
+    <dimen name="inventory_panel_vertical_padding">@dimen/handheld_panel_padding</dimen>
+    <style name="Widget.Lims.InventoryTitle" parent="Widget.Lims.ScreenTitle" />
+</resources>
