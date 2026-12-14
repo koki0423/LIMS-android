@@ -23,4 +23,8 @@
     <color name="business_error_container">#F9E5E5</color>
     <color name="business_warning_container">#F9EDCF</color>
     <color name="business_button_neutral">#DBE4EB</color>
+    <color name="asset_status_normal">#C8E6C9</color>
+    <color name="asset_status_unavailable">#FFCDD2</color>
+    <color name="asset_status_lent">#FFCC80</color>
+    <color name="asset_status_disposed">#E0E0E0</color>
 </resources>
